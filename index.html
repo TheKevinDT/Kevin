@@ -3,37 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Página de Kevin" />
-  <title>Kevin</title>
+  <meta name="description" content="El castillo de Kevin: juegos y proyectos forjados con HTML, CSS y JavaScript puro." />
+  <title>Kevin · El Castillo</title>
+
+  <!-- Tipografías medievales (las mismas del juego) -->
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze+Gotisch:wght@700&display=swap" rel="stylesheet">
 
   <!-- Estilos -->
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 
-  <!-- Favicon -->
-  <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon" />
+  <!-- Favicon (escudo del castillo) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>" />
 </head>
 <body>
   <header class="header">
     <nav class="nav">
-      <a href="#inicio" class="nav__logo">Kevin</a>
-      <ul class="nav__menu">
-        <li><a href="#inicio" class="nav__link">Inicio</a></li>
-        <li><a href="juego/" class="nav__link">Juego</a></li>
-        <li><a href="#acerca" class="nav__link">Acerca de</a></li>
-        <li><a href="#contacto" class="nav__link">Contacto</a></li>
+      <a href="#inicio" class="nav__logo">⚔️ Kevin</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir el menú" aria-expanded="false">☰</button>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#inicio" class="nav__link">🏰 Inicio</a></li>
+        <li><a href="juego/" class="nav__link">⚔️ Juego</a></li>
+        <li><a href="#acerca" class="nav__link">🛡️ Acerca de</a></li>
+        <li><a href="#contacto" class="nav__link">✉️ Contacto</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
     <section id="inicio" class="hero">
-      <h1>Bienvenido a mi página</h1>
-      <p>Hecha con HTML, CSS y JavaScript puro.</p>
+      <p class="hero__kicker">✦ bienvenido al castillo ✦</p>
+      <h1 class="hero__titulo">Kevin</h1>
+      <p class="hero__subtitulo">Señor de la Mazmorra Infinita · forjado con HTML, CSS y JavaScript puro</p>
+      <a href="juego/" class="btn-medieval">⚔️ Entrar a la mazmorra</a>
     </section>
 
     <section id="juego" class="section">
-      <h2>🎮 Mazmorra Infinita</h2>
+      <h2>🏰 Mazmorra Infinita</h2>
       <p>
         Un juego incremental hecho con HTML, CSS y JavaScript puro: avanza por los
         pisos de la mazmorra, derrota al jefe que aparece cada 10 pisos y mejora
@@ -43,18 +49,22 @@
     </section>
 
     <section id="acerca" class="section">
-      <h2>Acerca de</h2>
-      <p>Contenido de la sección.</p>
+      <h2>🛡️ Acerca de</h2>
+      <p>
+        En este salón del castillo, Kevin cuenta su historia: sus gustos,
+        sus proyectos y sus aventuras.
+      </p>
     </section>
 
     <section id="contacto" class="section">
-      <h2>Contacto</h2>
-      <p>Contenido de la sección.</p>
+      <h2>✉️ Contacto</h2>
+      <p>Envía un cuervo mensajero para hablar con el señor del castillo.</p>
     </section>
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Kevin. Todos los derechos reservados.</p>
+    <p class="footer__blason">⚔️ 🛡️ 🏰</p>
+    <p>&copy; 2026 Kevin · Forjado a mano con HTML, CSS y JavaScript.</p>
   </footer>
 
   <!-- Scripts -->

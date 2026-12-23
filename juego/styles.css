@@ -17,5 +17,5 @@ button:disabled{opacity:.45;cursor:default}
 .lista button{display:flex;justify-content:space-between;gap:8px;text-align:left}
 .fila{display:flex;gap:6px}.fila button{flex:1}
 #mensaje{min-height:2.8em;margin-top:8px;text-align:center;color:var(--antorcha)}
-.volver{display:inline-block;margin-bottom:8px;color:var(--hueso);text-decoration:none}
-.volver:hover,.volver:focus-visible{color:var(--antorcha)}
+.volver{display:inline-block;margin-bottom:10px;padding:.45rem .9rem;background:var(--losa);border:1px solid var(--borde);border-radius:6px;color:var(--hueso);text-decoration:none}
+.volver:hover,.volver:focus-visible{color:var(--antorcha);border-color:var(--antorcha)}

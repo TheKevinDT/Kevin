@@ -1,11 +1,11 @@
 "use strict";
 
 /* =========================================
-   Script principal
+   Script principal del castillo
    ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("Página cargada correctamente ✅");
+  console.log("El castillo ha sido levantado 🏰");
 
   // Navegación suave entre secciones
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -17,4 +17,24 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  // Menú plegable (móvil)
+  const toggle = document.getElementById("navToggle");
+  const menu = document.getElementById("navMenu");
+
+  if (toggle && menu) {
+    const cerrarMenu = () => {
+      menu.classList.remove("abierto");
+      toggle.setAttribute("aria-expanded", "false");
+    };
+
+    toggle.addEventListener("click", () => {
+      const abierto = menu.classList.toggle("abierto");
+      toggle.setAttribute("aria-expanded", String(abierto));
+    });
+
+    menu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", cerrarMenu);
+    });
+  }
 });
