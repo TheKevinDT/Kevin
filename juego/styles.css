@@ -1,0 +1,21 @@
+:root{--piedra:#1d2033;--losa:#2b2f48;--borde:#474d70;--hueso:#e9e4d4;--antorcha:#ffb03a;--sangre:#c8434f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--piedra);color:var(--hueso);font-family:'Alegreya Sans',sans-serif;padding:16px}
+h1,h2{font-family:'Grenze Gotisch',serif;color:var(--antorcha)}
+h1{font-size:2.6rem;text-align:center}
+h2{font-size:1.5rem;margin:16px 0 8px}
+main{max-width:860px;margin:auto;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+#recursos{text-align:center;margin:4px 0 16px}
+#enemigo{width:100%;height:240px;font-size:6rem;cursor:pointer;background:radial-gradient(circle at 50% 70%,#5a3d35,#11131f 70%);border:10px solid var(--borde);border-radius:50% 50% 4px 4px}
+#enemigo:active{font-size:5.4rem}
+.barra{height:14px;background:var(--losa);margin:8px 0}
+#vida{height:100%;background:var(--sangre)}
+button{font:inherit;color:inherit;background:var(--losa);border:1px solid var(--borde);padding:10px;cursor:pointer}
+button:hover:not(:disabled),button:focus-visible{border-color:var(--antorcha)}
+button:disabled{opacity:.45;cursor:default}
+.lista{display:grid;gap:6px}
+.lista button{display:flex;justify-content:space-between;gap:8px;text-align:left}
+.fila{display:flex;gap:6px}.fila button{flex:1}
+#mensaje{min-height:2.8em;margin-top:8px;text-align:center;color:var(--antorcha)}
+.volver{display:inline-block;margin-bottom:8px;color:var(--hueso);text-decoration:none}
+.volver:hover,.volver:focus-visible{color:var(--antorcha)}

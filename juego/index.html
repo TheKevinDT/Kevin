@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mazmorra Infinita: juego incremental de HTML, CSS y JavaScript puro." />
+<title>Mazmorra Infinita</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze+Gotisch:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="volver" href="../index.html">← Volver a la página de Kevin</a>
+<h1>Mazmorra Infinita</h1>
+<p id="recursos"></p>
+<main>
+  <section>
+    <p id="info"></p>
+    <button id="enemigo" aria-label="Atacar al enemigo"></button>
+    <div class="barra"><div id="vida"></div></div>
+    <div class="fila">
+      <button id="golpe"></button>
+      <button id="furia"></button>
+    </div>
+    <p id="mensaje" role="status">Toca al enemigo para atacar. Contrata aliados para que peleen solos.</p>
+  </section>
+  <section>
+    <h2>Mejoras</h2>
+    <div id="tienda" class="lista"></div>
+    <h2>Botín</h2>
+    <p id="botin"></p>
+    <h2>Heredero</h2>
+    <div class="lista">
+      <button id="retiro"></button>
+      <button id="borrar">Borrar partida</button>
+    </div>
+  </section>
+</main>
+
+<script src="game.js"></script>
+</body>
+</html>

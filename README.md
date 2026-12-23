@@ -12,11 +12,21 @@ Kevin/
 │   └── responsive.css  # Media queries (responsive)
 ├── js/
 │   └── main.js         # Scripts JavaScript
+├── juego/              # 🎮 Mazmorra Infinita (juego incremental)
+│   ├── index.html      # Página del juego
+│   ├── styles.css      # Estilos del juego
+│   └── game.js         # Lógica del juego
 └── assets/
     ├── images/         # Imágenes
     ├── fonts/          # Fuentes
     └── icons/          # Íconos y favicon
 ```
+
+## 🎮 Mazmorra Infinita
+
+Juego incremental en HTML/CSS/JS puro, integrado en la sección "Juego" de la
+página. El primer jefe llega entre 5 y 10 minutos de juego. El progreso se
+guarda automáticamente en el navegador (`localStorage`).
 
 ## Cómo verlo
 
