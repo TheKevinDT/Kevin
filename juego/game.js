@@ -187,6 +187,7 @@ function dropear(esJefeKill) {
   s.inventario.push(id);
   avisar(`¡Botín! ${item.emoji} ${item.nombre} (${RAREZAS[r].nombre})`, RAREZAS[r].color);
   guardar();
+  pintarEquipo();
 }
 
 function dañar(cantidad) {
@@ -363,12 +364,10 @@ $('enemigo').onclick = () => { dañar(dañoClic()); pintar(); };
 $('golpe').onclick = () => { if (espera.golpe > 0) return; espera.golpe = GOLPE_ESPERA; dañar(dañoClic() * (CRIT_BASE + pasivas().crit)); pintar(); };
 $('furia').onclick = () => { if (espera.furia > 0) return; espera.furia = FURIA_ESPERA; furia = FURIA_BASE * (1 + pasivas().furia); pintar(); };
 
-$('abrirEquipo').onclick = () => { pintarEquipo(); $('dlgEquipo').showModal(); };
-
 $('retiro').onclick = () => {
   s = {...inicial(), legado: s.legado + Math.floor(s.piso / 10)};
   furia = espera.golpe = espera.furia = 0;
-  nuevoEnemigo(); guardar(); pintar();
+  nuevoEnemigo(); guardar(); pintar(); pintarEquipo();
   avisar('Tu heredero toma la espada. Conserva el legado; el equipo queda en la cripta familiar.');
 };
 
@@ -383,7 +382,7 @@ $('borrar').onclick = () => {
   }
   confirmando = false;
   $('borrar').textContent = 'Borrar partida';
-  s = inicial(); nuevoEnemigo(); guardar(); pintar();
+  s = inicial(); nuevoEnemigo(); guardar(); pintar(); pintarEquipo();
   avisar('Partida borrada. La mazmorra te espera de nuevo.');
 };
 
@@ -406,3 +405,4 @@ addEventListener('beforeunload', guardar);
 
 nuevoEnemigo();
 pintar();
+pintarEquipo();

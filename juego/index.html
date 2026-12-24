@@ -7,7 +7,7 @@
 <title>Mazmorra Infinita</title>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze+Gotisch:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐉</text></svg>" />
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="volver" href="../index.html">🏰 ← Volver al castillo</a>
@@ -27,29 +27,26 @@
   <section>
     <h2>Mejoras</h2>
     <div id="tienda" class="lista"></div>
-    <h2>Equipo</h2>
+    <h2>Pasivas</h2>
     <p id="botin"></p>
-    <button id="abrirEquipo">🎒 Abrir equipamiento</button>
     <h2>Heredero</h2>
     <div class="lista">
       <button id="retiro"></button>
       <button id="borrar">Borrar partida</button>
     </div>
   </section>
+  <section id="pantallaEquipo" class="pantalla-equipo">
+    <h2 class="titulo-pergamino">EQUIPAMIENTO</h2>
+    <p id="equipoPasivas"></p>
+    <div id="slots" class="slots"></div>
+    <div class="divisor" aria-hidden="true">⚜</div>
+    <h2 class="titulo-pergamino">INVENTARIO</h2>
+    <div id="inventario" class="inventario"></div>
+    <h3 class="titulo-conjuntos">Conjuntos (super potenciadores)</h3>
+    <div id="conjuntos"></div>
+  </section>
 </main>
 
-<dialog id="dlgEquipo" aria-label="Equipamiento e inventario">
-  <form method="dialog"><button class="dlg-cerrar" aria-label="Cerrar">✕</button></form>
-  <h2 class="titulo-pergamino">EQUIPAMIENTO</h2>
-  <p id="equipoPasivas"></p>
-  <div id="slots" class="slots"></div>
-  <div class="divisor" aria-hidden="true">⚜</div>
-  <h2 class="titulo-pergamino">INVENTARIO</h2>
-  <div id="inventario" class="inventario"></div>
-  <h3 class="titulo-conjuntos">Conjuntos (super potenciadores)</h3>
-  <div id="conjuntos"></div>
-</dialog>
-
-<script src="game.js?v=2"></script>
+<script src="game.js?v=3"></script>
 </body>
 </html>

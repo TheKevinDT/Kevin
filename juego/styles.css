@@ -20,10 +20,11 @@ button:disabled{opacity:.45;cursor:default}
 .volver{display:inline-block;margin-bottom:10px;padding:.45rem .9rem;background:var(--losa);border:1px solid var(--borde);border-radius:6px;color:var(--hueso);text-decoration:none}
 .volver:hover,.volver:focus-visible{color:var(--antorcha);border-color:var(--antorcha)}
 
-/* ===== Pantalla de EQUIPAMIENTO e INVENTARIO ===== */
+/* ===== Pantalla de EQUIPAMIENTO e INVENTARIO (siempre visible, debajo del juego) ===== */
 /* Fondo casi negro con textura de piedra y marco de metal envejecido */
-#dlgEquipo{
+.pantalla-equipo{
   position:relative;
+  grid-column:1/-1;
   background-color:var(--negro);
   background-image:
     radial-gradient(ellipse at 50% 0%,rgba(255,176,58,.05),transparent 50%),
@@ -33,18 +34,10 @@ button:disabled{opacity:.45;cursor:default}
   border:1px solid var(--metal);
   border-radius:4px;
   padding:22px;
-  width:min(660px,calc(100vw - 2rem));
-  max-height:88vh;
-  overflow:auto;
-  font-family:inherit;
 }
-#dlgEquipo::backdrop{background:rgba(4,5,10,.8)}
 /* Adornos en las esquinas */
-#dlgEquipo::before{content:'⚜';position:absolute;top:3px;left:10px;color:var(--bronce);font-size:13px;opacity:.85}
-#dlgEquipo::after{content:'⚜';position:absolute;bottom:3px;right:10px;color:var(--bronce);font-size:13px;opacity:.85}
-
-.dlg-cerrar{position:absolute;top:8px;right:12px;background:transparent;border:1px solid transparent;color:var(--metal);font-size:1.05rem;padding:2px 9px;cursor:pointer}
-.dlg-cerrar:hover{color:var(--hueso);border-color:var(--metal)}
+.pantalla-equipo::before{content:'⚜';position:absolute;top:3px;left:10px;color:var(--bronce);font-size:13px;opacity:.85}
+.pantalla-equipo::after{content:'⚜';position:absolute;bottom:3px;right:10px;color:var(--bronce);font-size:13px;opacity:.85}
 
 /* Títulos con letras clásicas en color pergamino */
 .titulo-pergamino{font-family:'Grenze Gotisch',serif;font-weight:700;color:var(--pergamino);text-align:center;letter-spacing:.14em;font-size:1.75rem;margin:2px 0 4px}
@@ -62,7 +55,8 @@ button:disabled{opacity:.45;cursor:default}
     "arma2 manoIzq piernas manoDer arma"
     ". . pocion . .";
   gap:8px;
-  margin:12px 0 6px;
+  margin:12px auto 6px;
+  max-width:520px;
 }
 .slot{display:flex;flex-direction:column;align-items:center;gap:4px}
 .slot--larga .slot__caja{flex:1;height:auto}
@@ -88,14 +82,15 @@ button:disabled{opacity:.45;cursor:default}
 .divisor::after{background:linear-gradient(90deg,var(--metal),transparent)}
 
 /* Inventario: cuadrícula de 8 columnas x 4 filas */
-.inventario{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0 4px}
+.inventario{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px auto 4px;max-width:620px}
 .inv-celda{aspect-ratio:1/1;font-size:1.45rem;background:#121527;border:1px solid #3a3f55;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0;font-family:inherit;color:var(--hueso)}
 button.inv-celda{cursor:pointer}
 button.inv-celda:hover{border-color:var(--antorcha)}
 .inv-celda--vacia{background:#0e1120;border-color:#2a2e42}
 
 /* Conjuntos (super potenciadores) */
-.titulo-conjuntos{font-family:'Grenze Gotisch',serif;font-weight:700;color:var(--bronce);margin:16px 0 6px;font-size:1.2rem}
+.titulo-conjuntos{font-family:'Grenze Gotisch',serif;font-weight:700;color:var(--bronce);margin:16px 0 6px;font-size:1.2rem;text-align:center}
+#conjuntos{max-width:620px;margin:0 auto}
 .conjunto{border:1px solid #4a4f66;border-radius:6px;padding:8px;margin-bottom:6px;background:#101322;font-size:.88rem;line-height:1.5}
 .conjunto b{color:var(--hueso)}
 .conjunto small{color:var(--bronce)}
