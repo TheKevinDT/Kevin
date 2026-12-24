@@ -1,4 +1,4 @@
-:root{--piedra:#1d2033;--losa:#2b2f48;--borde:#474d70;--hueso:#e9e4d4;--antorcha:#ffb03a;--sangre:#c8434f}
+:root{--piedra:#1d2033;--losa:#2b2f48;--borde:#474d70;--hueso:#e9e4d4;--antorcha:#ffb03a;--sangre:#c8434f;--metal:#7a7f92;--bronce:#a89a6b;--pergamino:#e9e4d4;--negro:#0c0e1a}
 *{box-sizing:border-box;margin:0}
 body{background:var(--piedra);color:var(--hueso);font-family:'Alegreya Sans',sans-serif;padding:16px}
 h1,h2{font-family:'Grenze Gotisch',serif;color:var(--antorcha)}
@@ -19,3 +19,94 @@ button:disabled{opacity:.45;cursor:default}
 #mensaje{min-height:2.8em;margin-top:8px;text-align:center;color:var(--antorcha)}
 .volver{display:inline-block;margin-bottom:10px;padding:.45rem .9rem;background:var(--losa);border:1px solid var(--borde);border-radius:6px;color:var(--hueso);text-decoration:none}
 .volver:hover,.volver:focus-visible{color:var(--antorcha);border-color:var(--antorcha)}
+
+/* ===== Pantalla de EQUIPAMIENTO e INVENTARIO ===== */
+/* Fondo casi negro con textura de piedra y marco de metal envejecido */
+#dlgEquipo{
+  position:relative;
+  background-color:var(--negro);
+  background-image:
+    radial-gradient(ellipse at 50% 0%,rgba(255,176,58,.05),transparent 50%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 5px);
+  color:var(--hueso);
+  border:1px solid var(--metal);
+  border-radius:4px;
+  padding:22px;
+  width:min(660px,calc(100vw - 2rem));
+  max-height:88vh;
+  overflow:auto;
+  font-family:inherit;
+}
+#dlgEquipo::backdrop{background:rgba(4,5,10,.8)}
+/* Adornos en las esquinas */
+#dlgEquipo::before{content:'⚜';position:absolute;top:3px;left:10px;color:var(--bronce);font-size:13px;opacity:.85}
+#dlgEquipo::after{content:'⚜';position:absolute;bottom:3px;right:10px;color:var(--bronce);font-size:13px;opacity:.85}
+
+.dlg-cerrar{position:absolute;top:8px;right:12px;background:transparent;border:1px solid transparent;color:var(--metal);font-size:1.05rem;padding:2px 9px;cursor:pointer}
+.dlg-cerrar:hover{color:var(--hueso);border-color:var(--metal)}
+
+/* Títulos con letras clásicas en color pergamino */
+.titulo-pergamino{font-family:'Grenze Gotisch',serif;font-weight:700;color:var(--pergamino);text-align:center;letter-spacing:.14em;font-size:1.75rem;margin:2px 0 4px}
+#equipoPasivas{text-align:center;color:var(--bronce);font-size:.9rem;margin-bottom:10px}
+
+/* Cuerpo del personaje:
+   armas a los extremos (casillas altas), cabeza arriba con el cuello al lado,
+   torso con un brazo a cada lado, piernas con una mano a cada lado, poción abajo */
+.slots{
+  display:grid;
+  grid-template-columns:80px repeat(3,1fr) 80px;
+  grid-template-areas:
+    "arma2 . cabeza cuello arma"
+    "arma2 brazoIzq torso brazoDer arma"
+    "arma2 manoIzq piernas manoDer arma"
+    ". . pocion . .";
+  gap:8px;
+  margin:12px 0 6px;
+}
+.slot{display:flex;flex-direction:column;align-items:center;gap:4px}
+.slot--larga .slot__caja{flex:1;height:auto}
+.slot__nombre{font-size:.68rem;letter-spacing:.02em;color:var(--bronce);text-align:center;line-height:1.15}
+.slot__caja{width:100%;height:62px;font-size:1.8rem;background:#121527;border:1px solid #4a4f66;border-radius:5px;color:var(--hueso);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-family:inherit}
+.slot__caja:hover:not(:disabled){border-color:var(--antorcha)}
+.slot__caja:disabled{opacity:1;background:#0e1120;cursor:default}
+/* Silueta tenue de la armadura en las ranuras vacías de cabeza, torso, brazos y piernas */
+.silueta{opacity:.22;font-size:1.8rem}
+
+/* Colores de rareza (estilo Fortnite) */
+.r0{border-color:#b8b8b8}
+.r1{border-color:#41d64f}
+.r2{border-color:#3aa3ff}
+.r3{border-color:#c15bff}
+.r4{border-color:#ff9b2f}
+.r5{border-color:#ffd23e;box-shadow:0 0 9px rgba(255,210,62,.5)}
+
+/* Línea decorativa entre equipamiento e inventario */
+.divisor{display:flex;align-items:center;gap:10px;color:var(--bronce);margin:16px 0 4px;font-size:.9rem}
+.divisor::before,.divisor::after{content:'';flex:1;height:1px}
+.divisor::before{background:linear-gradient(90deg,transparent,var(--metal))}
+.divisor::after{background:linear-gradient(90deg,var(--metal),transparent)}
+
+/* Inventario: cuadrícula de 8 columnas x 4 filas */
+.inventario{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0 4px}
+.inv-celda{aspect-ratio:1/1;font-size:1.45rem;background:#121527;border:1px solid #3a3f55;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0;font-family:inherit;color:var(--hueso)}
+button.inv-celda{cursor:pointer}
+button.inv-celda:hover{border-color:var(--antorcha)}
+.inv-celda--vacia{background:#0e1120;border-color:#2a2e42}
+
+/* Conjuntos (super potenciadores) */
+.titulo-conjuntos{font-family:'Grenze Gotisch',serif;font-weight:700;color:var(--bronce);margin:16px 0 6px;font-size:1.2rem}
+.conjunto{border:1px solid #4a4f66;border-radius:6px;padding:8px;margin-bottom:6px;background:#101322;font-size:.88rem;line-height:1.5}
+.conjunto b{color:var(--hueso)}
+.conjunto small{color:var(--bronce)}
+.conjunto.activo{border-color:var(--antorcha);box-shadow:0 0 8px rgba(255,176,58,.3)}
+.conjunto.activo b{color:var(--antorcha)}
+.pieza-ok{color:#41d64f}
+.pieza-falta{opacity:.5}
+
+@media (max-width:480px){
+  .slots{grid-template-columns:64px repeat(3,1fr) 64px;gap:6px}
+  .slot__caja{height:50px;font-size:1.4rem}
+  .silueta{font-size:1.4rem}
+  .inv-celda{font-size:1.05rem}
+}
